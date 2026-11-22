@@ -66,27 +66,27 @@ static_assert(AsyncFutureInfo_width <= 32);
 
 
 
-AsyncFutureInfo constexpr AsyncFuture_ErrorLock = FLAG(AsyncFuture_ErrorLock);
-AsyncFutureInfo constexpr AsyncFuture_TaskLock = FLAG(AsyncFuture_TaskLock);
+constexpr AsyncFutureInfo AsyncFuture_ErrorLock = FLAG(AsyncFuture_ErrorLock);
+constexpr AsyncFutureInfo AsyncFuture_TaskLock = FLAG(AsyncFuture_TaskLock);
 
-AsyncFutureInfo constexpr AsyncFuture_Waiting_one = FIELD_SET(AsyncFuture_Waiting, 1);
+constexpr AsyncFutureInfo AsyncFuture_Waiting_one = FIELD_SET(AsyncFuture_Waiting, 1);
 
-AsyncFutureInfo constexpr AsyncFuture_Triggers_one = FIELD_SET(AsyncFuture_Triggers, 1);
+constexpr AsyncFutureInfo AsyncFuture_Triggers_one = FIELD_SET(AsyncFuture_Triggers, 1);
 
 // number of top bits in triggers field used for underflow detection
-auto constexpr AsyncFuture_Triggers_underflowbits = 2;
+constexpr auto AsyncFuture_Triggers_underflowbits = 2;
 
 // the "zero" value has the top underflow bits set to ones
-AsyncFutureInfo constexpr AsyncFuture_Triggers_zero =
+constexpr AsyncFutureInfo AsyncFuture_Triggers_zero =
 	FIELD_MASK_UPPER(AsyncFuture_Triggers, AsyncFuture_Triggers_underflowbits)
 ;
 
 // the treshold for detecting succesfull resolves and underflows
-AsyncFutureInfo constexpr AsyncFuture_Triggers_single =
+constexpr AsyncFutureInfo AsyncFuture_Triggers_single =
 	AsyncFuture_Triggers_zero | AsyncFuture_Triggers_one
 ;
 
-u32 constexpr AsyncFuture_maxtriggers =
+constexpr u32 AsyncFuture_maxtriggers =
 	FIELD_MAX(AsyncFuture_Triggers) >> AsyncFuture_Triggers_underflowbits
 ;
 

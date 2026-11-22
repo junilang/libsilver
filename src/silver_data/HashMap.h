@@ -14,21 +14,21 @@ typedef u64 HashMapInfo; enum {
 
 static_assert(HashMapInfo_width <= 64);
 
-usize constexpr HashMap_Empty_one = FIELD_SET(HashMap_Empty, 1);
+constexpr usize HashMap_Empty_one = FIELD_SET(HashMap_Empty, 1);
 
 #ifndef HashMap_ALIGN
 	#define HashMap_ALIGN _Alignof(usize)
 #endif
 
-ualign constexpr HashMap_align = HashMap_ALIGN;
+constexpr ualign HashMap_align = HashMap_ALIGN;
 
-ubyte constexpr HashMap_svacated = 0b1111'1111;
-ubyte constexpr HashMap_sempty = 0b1000'0000;
-ubyte constexpr HashMap_shashmask = 0b0111'1111;
+constexpr ubyte HashMap_svacated = 0b1111'1111;
+constexpr ubyte HashMap_sempty = 0b1000'0000;
+constexpr ubyte HashMap_shashmask = 0b0111'1111;
 
-auto constexpr HashMap_searchsize = sizeof(usize);
-usize constexpr HashMap_stencil = 0x0101010101010101ull;
-usize constexpr HashMap_stencil_empty = HashMap_stencil * HashMap_sempty;
+constexpr auto HashMap_searchsize = sizeof(usize);
+constexpr usize HashMap_stencil = 0x0101010101010101ull;
+constexpr usize HashMap_stencil_empty = HashMap_stencil * HashMap_sempty;
 
 static_assert(usize_width == 64);
 static_assert(ubyte_width == 8);
@@ -37,7 +37,7 @@ static_assert(ubyte_width == 8);
 	#define HashMap_BASESIZE HashMap_searchsize
 #endif
 
-usize constexpr HashMap_basesize = HashMap_BASESIZE;
+constexpr usize HashMap_basesize = HashMap_BASESIZE;
 
 static_assert(HashMap_basesize >= HashMap_searchsize);
 static_assert(
@@ -65,7 +65,7 @@ usize HashMap_slots_(usize size) {
 	return size / 2;
 }
 
-auto constexpr HashMap_maxslots = usize_max;
+constexpr auto HashMap_maxslots = usize_max;
 
 void HashMap_upgrade_(Ptr src_data, usize src_size, Ptr dst_data, usize dst_size) {
 	auto src_table = (usize*)src_data;

@@ -7,14 +7,14 @@
 	#define AlcSize_WIDTH SIZE_WIDTH
 #endif
 
-auto constexpr AlcSize_width = AlcSize_WIDTH;
+constexpr auto AlcSize_width = AlcSize_WIDTH;
 
 ENUM_GENERATE(AlcIntent, u8,
 	New, Resize, Delete, Attr, Lock, Unlock
 )
 
-auto constexpr AlcIntent_width = ENUM_WIDTH(AlcIntent);
-auto constexpr AlcAlignBits_width = ENUM_VALUE_WIDTH(ualign_width - 1);
+constexpr auto AlcIntent_width = ENUM_WIDTH(AlcIntent);
+constexpr auto AlcAlignBits_width = ENUM_VALUE_WIDTH(ualign_width - 1);
 
 typedef u64 AlcReq; enum {
 	FIELD_DEF(AlcSize, AlcSize_width),
@@ -28,8 +28,8 @@ typedef u64 AlcReq; enum {
 
 static_assert(AlcReq_width <= 64);
 
-usize constexpr AlcSize_max = FIELD_MAX(AlcSize);
-usize constexpr Alc_maxalign = 1ull << FIELD_MAX(AlcAlignBits);
+constexpr usize AlcSize_max = FIELD_MAX(AlcSize);
+constexpr usize Alc_maxalign = 1ull << FIELD_MAX(AlcAlignBits);
 
 AlcReq AlcReq_align(ualign align) {
 	#if Alc_SAFE
@@ -57,8 +57,8 @@ AlcReq AlcReq_size(usize size) {
 	return FIELD_SET(AlcSize, size);
 }
 
-AlcReq constexpr AlcReq_delete = FIELD(AlcIntent, Delete);
-AlcReq constexpr AlcReq_zero = FLAG(AlcFlag_Zero);
+constexpr AlcReq AlcReq_delete = FIELD(AlcIntent, Delete);
+constexpr AlcReq AlcReq_zero = FLAG(AlcFlag_Zero);
 
 AlcReq AlcReq_new(usize size, ualign align, bool zero) {
 	return

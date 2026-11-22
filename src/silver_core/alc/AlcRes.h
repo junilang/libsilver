@@ -16,11 +16,11 @@ ENUM_GENERATE(AlcRes, u16,
 	Aux
 )
 
-auto constexpr AlcRes_max = 4095;
+constexpr auto AlcRes_max = 4095;
 
 typedef UNIQUEPTR(AlcPtr);
 
-AlcPtr constexpr AlcPtr_Ok = nullptr;
+constexpr AlcPtr AlcPtr_Ok = nullptr;
 
 AlcPtr AlcPtr_set(AlcRes err) {
 	#if Alc_SAFE

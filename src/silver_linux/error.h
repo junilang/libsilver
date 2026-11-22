@@ -11,7 +11,7 @@ const char *linux_error_map[] = {
 
 #undef XS
 
-constexpr uword linux_error_map_size = COUNTOF(linux_error_map);
+constexpr uword linux_error_map_size = _Countof(linux_error_map);
 
 const char *linux_error_string(iword result) {
 	if (result < 0) result = -result;

@@ -19,7 +19,7 @@ String BufferSink_asString(BufferSink *this) {
 }
 
 SinkRes BufferSink_invoke(BufferSink *this, SinkReq req, Ptr aux, ConstPtr src) {
-	auto constexpr attr = FLAGS_CAST(SinkAttr,
+	constexpr auto attr = FLAGS_CAST(SinkAttr,
 		IntentWrite, IntentPush, IntentFlush
 	);
 

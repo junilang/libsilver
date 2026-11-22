@@ -82,7 +82,7 @@ void panic_msg_(const String *const msg, usize const msg_size) {
 } while (0)
 
 #define PANIC_PRINT_(...) do { \
-	usize constexpr PANIC_PRINT_buf_size__ = (PANIC_BUFSIZE); \
+	constexpr usize PANIC_PRINT_buf_size__ = (PANIC_BUFSIZE); \
 	ubyte PANIC_PRINT_buf__[PANIC_PRINT_buf_size__]; \
 	BufferSink PANIC_PRINT_buf_sink__; \
 	BufferSink_init(&PANIC_PRINT_buf_sink__, PANIC_PRINT_buf__, PANIC_PRINT_buf_size__); \

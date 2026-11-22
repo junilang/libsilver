@@ -44,17 +44,17 @@ typedef u32 AsyncRes; enum {
 
 static_assert(AsyncRes_width <= 32);
 
-auto constexpr AsyncRes_Code_width = FIELD_WIDTH(AsyncRes_Code);
-auto constexpr AsyncRes_Code_max = FIELD_MAX(AsyncRes_Code);
+constexpr auto AsyncRes_Code_width = FIELD_WIDTH(AsyncRes_Code);
+constexpr auto AsyncRes_Code_max = FIELD_MAX(AsyncRes_Code);
 
-auto constexpr AsyncRes_Class_width = FIELD_WIDTH(AsyncRes_Class);
-auto constexpr AsyncRes_Class_max = FIELD_MAX(AsyncRes_Class);
+constexpr auto AsyncRes_Class_width = FIELD_WIDTH(AsyncRes_Class);
+constexpr auto AsyncRes_Class_max = FIELD_MAX(AsyncRes_Class);
 
-auto constexpr AsyncRes_Origin_width = FIELD_WIDTH(AsyncRes_Origin);
-auto constexpr AsyncRes_Origin_max = FIELD_MAX(AsyncRes_Origin);
+constexpr auto AsyncRes_Origin_width = FIELD_WIDTH(AsyncRes_Origin);
+constexpr auto AsyncRes_Origin_max = FIELD_MAX(AsyncRes_Origin);
 
-AsyncRes constexpr AsyncRes_Ok = 0;
-AsyncRes constexpr AsyncRes_Err =
+constexpr AsyncRes AsyncRes_Ok = 0;
+constexpr AsyncRes AsyncRes_Err =
 	FIELD(AsyncRes_Class, Unknown) | FIELD_SET(AsyncRes_Code, 1)
 ;
 

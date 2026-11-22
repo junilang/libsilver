@@ -4,8 +4,8 @@ typedef struct {
 	ubyte data[];
 } OsAlc_Header;
 
-auto constexpr OsAlc_minalign = _Alignof(usize);
-auto constexpr OsAlc_dataoffset = __builtin_offsetof(OsAlc_Header, data);
+constexpr auto OsAlc_minalign = _Alignof(usize);
+constexpr auto OsAlc_dataoffset = __builtin_offsetof(OsAlc_Header, data);
 
 AlcPtr OsAlc_new(Ptr this, AlcReq req, Ptr aux) {
 	auto const page_size = env_pagesz();
@@ -63,7 +63,7 @@ AlcPtr OsAlc_delete(Ptr this, AlcReq req, Ptr aux, Ptr mem) {
 }
 
 AlcPtr OsAlc_invoke(Ptr this, AlcReq req, Ptr aux, Ptr mem) {
-	AlcAttr constexpr attr = FLAGS(AlcAttr,
+	constexpr AlcAttr attr = FLAGS(AlcAttr,
 		IntentNew, IntentDelete, FeatureZero, Concurrent
 	);
 
@@ -88,7 +88,7 @@ AlcPtr OsAlc_invoke(Ptr this, AlcReq req, Ptr aux, Ptr mem) {
 IAlc_GENERATE_KNOWN(OsAlc, Ptr)
 
 #if Alc_PTRTAG
-	Alc constexpr OsAlc = CONSTEXPR_Alc_upcast(OsAlc, 0);
+	constexpr Alc OsAlc = CONSTEXPR_Alc_upcast(OsAlc, 0);
 #else
 	Alc const OsAlc = CONSTEXPR_Alc_upcast(OsAlc, 0);
 #endif

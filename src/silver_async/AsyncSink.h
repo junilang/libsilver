@@ -34,7 +34,7 @@ SinkRes AsyncSink_unlock_(AsyncSink *this, SinkReq req) {
 }
 
 SinkRes AsyncSink_invoke(AsyncSink *this, SinkReq req, Ptr aux, ConstPtr src) {
-	auto constexpr attr = FLAGS_CAST(SinkAttr,
+	constexpr auto attr = FLAGS_CAST(SinkAttr,
 		IntentLock, IntentUnlock, Concurrent
 	);
 

@@ -8,8 +8,8 @@ typedef struct {
 	usize capacity;
 } Vec;
 
-ualign constexpr Vec_defaultalign = _Alignof(Ptr);
-usize constexpr Vec_basecapacity = sizeof(Ptr) * 4;
+constexpr ualign Vec_defaultalign = _Alignof(Ptr);
+constexpr usize Vec_basecapacity = sizeof(Ptr) * 4;
 
 bool Vec_capacityscale_(usize *capacity) {
 	auto const value = *capacity;

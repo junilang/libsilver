@@ -6,8 +6,8 @@ ENUM_GENERATE(RcClass, u8,
 	Owner, Weak, Const
 )
 
-auto constexpr RcClass_width = ENUM_WIDTH(RcClass);
-usize constexpr Rc_classmask = FIELD_MASK_LOWER(usize, RcClass_width);
+constexpr auto RcClass_width = ENUM_WIDTH(RcClass);
+constexpr usize Rc_classmask = FIELD_MASK_LOWER(usize, RcClass_width);
 constexpr usize Rc_ptrmask = ~Rc_classmask;
 
 typedef struct {

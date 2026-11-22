@@ -6,8 +6,8 @@ ENUM_GENERATE(ArcClass, u8,
 	Owner, Weak, Const
 )
 
-auto constexpr ArcClass_width = ENUM_WIDTH(ArcClass);
-usize constexpr Arc_classmask = FIELD_MASK_LOWER(usize, ArcClass_width);
+constexpr auto ArcClass_width = ENUM_WIDTH(ArcClass);
+constexpr usize Arc_classmask = FIELD_MASK_LOWER(usize, ArcClass_width);
 constexpr usize Arc_ptrmask = ~Arc_classmask;
 
 typedef struct {

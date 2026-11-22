@@ -3,7 +3,7 @@
 #endif
 
 typedef usize FmtSpec;
-FmtSpec constexpr FmtSpec_null = 0;
+constexpr FmtSpec FmtSpec_null = 0;
 
 typedef SinkRes (*IFmt)(Ptr this, FmtSpec spec, IARG(Sink, sink));
 

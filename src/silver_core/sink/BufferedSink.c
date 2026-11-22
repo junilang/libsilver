@@ -47,7 +47,7 @@ SinkRes BufferedSink_unlock(BufferedSink *this) {
 SinkRes BufferedSink_lock_(BufferedSink *this, SinkReq req) {
 	if (this->locked) return SinkRes_Ok;
 
-	auto constexpr propagate = FLAGS(SinkFlag, Locked, NoWait);
+	constexpr auto propagate = FLAGS(SinkFlag, Locked, NoWait);
 	return Sink_invoke(this->sink,
 		FIELD(SinkIntent, Lock) | (req & propagate)
 	, nullptr, nullptr);
@@ -56,7 +56,7 @@ SinkRes BufferedSink_lock_(BufferedSink *this, SinkReq req) {
 SinkRes BufferedSink_unlock_(BufferedSink *this, SinkReq req) {
 	if (this->locked) return SinkRes_Ok;
 
-	auto constexpr propagate = FLAGS(SinkFlag, Locked, NoWait);
+	constexpr auto propagate = FLAGS(SinkFlag, Locked, NoWait);
 	return Sink_invoke(this->sink,
 		FIELD(SinkIntent, Unlock) | (req & propagate)
 	, nullptr, nullptr);
@@ -67,7 +67,7 @@ SinkRes BufferedSink_push_(BufferedSink *this, SinkReq req) {
 
 	if (!size) return SinkRes_Ok;
 
-	auto constexpr propagate = FLAGS(SinkFlag, Locked, NoWait);
+	constexpr auto propagate = FLAGS(SinkFlag, Locked, NoWait);
 	auto const res = Sink_invoke(this->sink,
 		FIELD(SinkIntent, Write) | FIELD_SET(SinkSize, size) |
 		(req & propagate) | (this->locked ? FLAG(SinkFlag_Locked) : 0)
@@ -80,7 +80,7 @@ SinkRes BufferedSink_push_(BufferedSink *this, SinkReq req) {
 
 SinkRes BufferedSink_flush_(BufferedSink *this, SinkReq req) {
 	auto const size = this->size;
-	auto constexpr propagate = FLAGS(SinkFlag, Locked, NoWait);
+	constexpr auto propagate = FLAGS(SinkFlag, Locked, NoWait);
 
 	if (!size) {
 		auto const res = Sink_invoke(this->sink,
@@ -103,15 +103,15 @@ SinkRes BufferedSink_flush_(BufferedSink *this, SinkReq req) {
 }
 
 SinkRes BufferedSink_invoke(BufferedSink *this, SinkReq req, Ptr aux, ConstPtr src) {
-	auto constexpr attr = FLAGS_CAST(SinkAttr,
+	constexpr auto attr = FLAGS_CAST(SinkAttr,
 		IntentWrite, IntentFlush, IntentPush
 	);
 
-	SinkReq constexpr propagate_push =
+	constexpr SinkReq propagate_push =
 		FLAGS(SinkFlag, Locked, NoWait)
 	;
 
-	SinkReq constexpr propagate_handoff =
+	constexpr SinkReq propagate_handoff =
 		FIELD_MASK(SinkSize) | FIELD_MASK(SinkIntent) |
 		FLAGS(SinkFlag, Flush, Locked, NoWait, Partial)
 	;

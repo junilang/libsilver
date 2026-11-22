@@ -3,8 +3,8 @@ typedef struct {
 	ubyte data[];
 } BumpAlc_Buffer;
 
-auto constexpr BumpAlc_minalign = _Alignof(usize);
-auto constexpr BumpAlc_dataoffset = __builtin_offsetof(BumpAlc_Buffer, data);
+constexpr auto BumpAlc_minalign = _Alignof(usize);
+constexpr auto BumpAlc_dataoffset = __builtin_offsetof(BumpAlc_Buffer, data);
 
 typedef struct {
 	ubyte *head;

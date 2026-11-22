@@ -30,7 +30,7 @@ PRINT_PersistSpec PRINT_persistspec(FmtSpec spec) {
 	return (PRINT_PersistSpec) { .spec = spec };
 }
 
-PRINT_Spec constexpr PRINT_clearspec = { .spec = FmtSpec_null };
+constexpr PRINT_Spec PRINT_clearspec = { .spec = FmtSpec_null };
 
 SinkRes PRINT_ITEM_PRINT_Cmd(PRINT_State *state, PRINT_Cmd val) {
 	return val.fn(state, val.data);
@@ -51,7 +51,7 @@ SinkRes PRINT_ITEM_PRINT_Cmd(PRINT_State *state, PRINT_Cmd val) {
 	__VA_OPT__(PRINT_0(__VA_ARGS__))
 
 #define PRINT_BUF_INTERNAL(buf_size, sink_, ...) \
-	usize constexpr PRINT_buf_size__ = (buf_size); \
+	constexpr usize PRINT_buf_size__ = (buf_size); \
 	Sink const PRINT_parent_sink__ = (sink_); \
 	ubyte PRINT_buf__[PRINT_buf_size__]; \
 	BufferedSink PRINT_buf_sink__; \

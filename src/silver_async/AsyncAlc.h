@@ -34,7 +34,7 @@ AlcRes AsyncAlc_unlock_(AsyncAlc *this, AlcReq req) {
 }
 
 AlcPtr AsyncAlc_invoke(AsyncAlc *this, AlcReq req, Ptr aux, Ptr mem) {
-	AlcAttr constexpr attr = FLAGS(AlcAttr,
+	constexpr AlcAttr attr = FLAGS(AlcAttr,
 		IntentLock, IntentUnlock, Concurrent
 	);
 
