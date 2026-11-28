@@ -4,6 +4,9 @@
 #define ENUM_MAX_(pfx) pfx##END
 #define ENUM_MAX(pfx) ENUM_MAX_(pfx##_)
 
+#define ENUM_SIZE_(pfx) (pfx##END + 1)
+#define ENUM_SIZE(pfx) ENUM_SIZE_(pfx##_)
+
 #define ENUM_VALUE_WIDTH(max) (ullong_width - __builtin_clzll(max))
 #define ENUM_WIDTH_(pfx) ENUM_VALUE_WIDTH(pfx##END)
 #define ENUM_WIDTH(pfx) ENUM_WIDTH_(pfx##_)
@@ -33,7 +36,7 @@
 	enum : T { ENUM_0(pfx, base, __VA_ARGS__) }
 
 #define ENUM_AUTO_(pfx, base, ...) \
-	enum : T { ENUM_0(pfx, base, __VA_ARGS__) }
+	enum { ENUM_0(pfx, base, __VA_ARGS__) }
 
 #define ENUM(pfx, T, base, ...) ENUM_(pfx##_, T, base, __VA_ARGS__)
 
