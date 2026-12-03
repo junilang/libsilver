@@ -14,7 +14,7 @@ AlcPtr OsAlc_new(Ptr this, AlcReq req, Ptr aux) {
 
 	ualign align = AlcReq_getalign(req);
 	if (align > page_size)
-		return AlcPtr_set(AlcRes_ErrInvalidAlign);
+		return AlcPtr_setres(AlcRes_ErrInvalidAlign);
 
 	usize const req_size = usize_align(FIELD_GET(AlcSize, req), align);
 
@@ -28,9 +28,9 @@ AlcPtr OsAlc_new(Ptr this, AlcReq req, Ptr aux) {
 	if (linux_mmap_iserror(res)) {
 		switch (-res) {
 			case ENOMEM:
-				return AlcPtr_set(AlcRes_ErrNoMemory);
+				return AlcPtr_setres(AlcRes_ErrNoMemory);
 			default:
-				return AlcPtr_set(AlcRes_ErrUnknown);
+				return AlcPtr_setres(AlcRes_ErrUnknown);
 		}
 	}
 
@@ -56,7 +56,7 @@ AlcPtr OsAlc_delete(Ptr this, AlcReq req, Ptr aux, Ptr mem) {
 	auto const res = linux_munmap(map_base, map_size);
 	if (res < 0) switch (-res) {
 		default:
-			return AlcPtr_set(AlcRes_ErrInternal);
+			return AlcPtr_setres(AlcRes_ErrInternal);
 	}
 
 	return AlcPtr_Ok;
@@ -69,11 +69,11 @@ AlcPtr OsAlc_invoke(Ptr this, AlcReq req, Ptr aux, Ptr mem) {
 
 	switch (FIELD_GET_CAST(AlcIntent, req)) {
 		default:
-			return AlcPtr_set(AlcRes_ErrUnsupported);
+			return AlcPtr_setres(AlcRes_ErrUnsupported);
 
 		case AlcIntent_Attr:
 			if (!aux)
-				return AlcPtr_set(AlcRes_ErrInvalidAux);
+				return AlcPtr_setres(AlcRes_ErrInvalidAux);
 			*(AlcAttr*)aux = attr;
 			return AlcPtr_Ok;
 

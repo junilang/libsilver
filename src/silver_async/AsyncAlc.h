@@ -40,12 +40,12 @@ AlcPtr AsyncAlc_invoke(AsyncAlc *this, AlcReq req, Ptr aux, Ptr mem) {
 
 	switch (FIELD_GET_CAST(AlcIntent, req)) {
 		case AlcIntent_Lock:
-			return AlcPtr_set(AsyncAlc_lock_(this, req));
+			return AlcPtr_setres(AsyncAlc_lock_(this, req));
 		case AlcIntent_Unlock:
-			return AlcPtr_set(AsyncAlc_unlock_(this, req));
+			return AlcPtr_setres(AsyncAlc_unlock_(this, req));
 
 		case AlcIntent_Attr:
-			if (!aux) return AlcPtr_set(AlcRes_ErrInvalidAux);
+			if (!aux) return AlcPtr_setres(AlcRes_ErrInvalidAux);
 			*(AlcAttr*)aux = Alc_attr(this->provider) | attr;
 			return AlcPtr_Ok;
 
@@ -57,14 +57,14 @@ AlcPtr AsyncAlc_invoke(AsyncAlc *this, AlcReq req, Ptr aux, Ptr mem) {
 
 	if (!locked) {
 		auto const res = AsyncAlc_lock_(this, req);
-		if (res) return AlcPtr_set(res);
+		if (res) return AlcPtr_setres(res);
 	}
 
 	auto const res = Alc_invoke(this->provider, mod_req, aux, mem);
 
 	if (!locked) {
 		auto const res = AsyncAlc_unlock_(this, FLAG(AlcFlag_Locked));
-		if (res) return AlcPtr_set(res);
+		if (res) return AlcPtr_setres(res);
 	}
 
 	return res;

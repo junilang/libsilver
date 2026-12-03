@@ -90,8 +90,9 @@ AlcAttr Alc_attr(Alc this) {
 	return result;
 }
 
+[[nodiscard]]
 AlcRes Alc_delete(Alc this, Ptr mem) {
-	return AlcPtr_get(Alc_invoke(this, AlcReq_delete, nullptr, mem));
+	return AlcPtr_getres(Alc_invoke(this, AlcReq_delete, nullptr, mem));
 }
 
 #include "Alc_meta.h"

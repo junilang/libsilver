@@ -81,7 +81,7 @@ AlcRes Vec_reserve_aligned(Vec *this, Alc alc, usize size, ualign alc_align) {
 
 	usize alc_size;
 	auto const ptr = Alc_invoke(alc, req, &alc_size, data);
-	auto const res = AlcPtr_get(ptr);
+	auto const res = AlcPtr_getres(ptr);
 	if (res) return res;
 
 	this->data = (Ptr)ptr;
@@ -118,7 +118,7 @@ AlcRes Vec_scale_aligned(Vec *this, Alc alc, usize size, ualign alc_align) {
 
 	usize alc_size;
 	auto const ptr = Alc_invoke(alc, req, &alc_size, data);
-	auto const res = AlcPtr_get(ptr);
+	auto const res = AlcPtr_getres(ptr);
 	if (res) return res;
 
 	this->data = (Ptr)ptr;
@@ -138,7 +138,7 @@ AlcPtr Vec_append_aligned(Vec *this, Alc alc, usize size, ualign alc_align) {
 	usize const end = this->size;
 	usize new_size;
 	if (chkdadd(end, size, &new_size))
-		return AlcPtr_set(AlcRes_ErrOverflow);
+		return AlcPtr_setres(AlcRes_ErrOverflow);
 
 	auto const data = this->data;
 
@@ -151,7 +151,7 @@ AlcPtr Vec_append_aligned(Vec *this, Alc alc, usize size, ualign alc_align) {
 
 		usize alc_size;
 		auto const ptr = Alc_invoke(alc, req, &alc_size, data);
-		if (AlcPtr_check(ptr))
+		if (AlcPtr_getres(ptr))
 			return ptr;
 
 		this->data = (Ptr)ptr;
@@ -167,7 +167,7 @@ AlcPtr Vec_push_aligned(Vec *this, Alc alc, usize size, ualign alc_align) {
 	usize const end = this->size;
 	usize new_size;
 	if (chkdadd(end, size, &new_size))
-		return AlcPtr_set(AlcRes_ErrOverflow);
+		return AlcPtr_setres(AlcRes_ErrOverflow);
 
 	auto const data = this->data;
 
@@ -178,7 +178,7 @@ AlcPtr Vec_push_aligned(Vec *this, Alc alc, usize size, ualign alc_align) {
 
 		do {
 			if (Vec_capacityscale_(&capacity))
-				return AlcPtr_set(AlcRes_ErrOverflow);
+				return AlcPtr_setres(AlcRes_ErrOverflow);
 		} while (new_size > capacity);
 
 		AlcReq req = AlcReq_size(capacity) | AlcReq_align(alc_align);
@@ -189,7 +189,7 @@ AlcPtr Vec_push_aligned(Vec *this, Alc alc, usize size, ualign alc_align) {
 
 		usize alc_size;
 		auto const ptr = Alc_invoke(alc, req, &alc_size, data);
-		if (AlcPtr_check(ptr))
+		if (AlcPtr_getres(ptr))
 			return ptr;
 
 		this->data = (Ptr)ptr;

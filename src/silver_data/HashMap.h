@@ -135,7 +135,7 @@ AlcRes HashMap_init_(HashMap *this, Alc alc, u8 power) {
 	auto const ptr = Alc_invoke(alc,
 		AlcReq_new(size * (1 + sizeof(HashMapItem)), HashMap_align, HashMap_DEBUG)
 	, nullptr, nullptr);
-	auto const res = AlcPtr_get(ptr);
+	auto const res = AlcPtr_getres(ptr);
 	if (res) return res;
 
 	auto const new_data = (Ptr)ptr;
@@ -176,7 +176,7 @@ AlcRes HashMap_expand_(HashMap *this, Alc alc, u8 new_power) {
 	auto const ptr = Alc_invoke(alc,
 		AlcReq_new(new_size * (1 + sizeof(HashMapItem)), HashMap_align, HashMap_DEBUG)
 	, nullptr, nullptr);
-	auto const res = AlcPtr_get(ptr);
+	auto const res = AlcPtr_getres(ptr);
 	if (res) return res;
 
 	auto const new_data = (Ptr)ptr;
@@ -354,7 +354,7 @@ AlcPtr HashMap_add(HashMap *this, Alc alc, usize hash) {
 	auto const data = this->data;
 	if (!data) {
 		auto const res = HashMap_init_(this, alc, 0);
-		if (res) return AlcPtr_set(res);
+		if (res) return AlcPtr_setres(res);
 	}
 
 	auto const info = this->info;
@@ -362,7 +362,7 @@ AlcPtr HashMap_add(HashMap *this, Alc alc, usize hash) {
 	if (info < HashMap_Empty_one) {
 		u8 const power = FIELD_GET(HashMap_Power, info);
 		auto const res = HashMap_expand_(this, alc, power + 1);
-		if (res) return AlcPtr_set(res);
+		if (res) return AlcPtr_setres(res);
 	}
 
 	return (AlcPtr)HashMap_add_unsafe(this, hash);

@@ -24,7 +24,7 @@ AlcPtr BumpAlc_new(BumpAlc *this, AlcReq req, Ptr aux) {
 	auto const new_head = ptr + size;
 
 	if (new_head > (usize)this->end)
-		return AlcPtr_set(AlcRes_ErrNoMemory);
+		return AlcPtr_setres(AlcRes_ErrNoMemory);
 
 	auto const buffer = (BumpAlc_Buffer*)(ptr - BumpAlc_dataoffset);
 	buffer->size = size;
@@ -68,7 +68,7 @@ AlcPtr BumpAlc_resize(BumpAlc *this, AlcReq req, Ptr aux, Ptr mem) {
 	auto const new_head = ptr + size;
 
 	if (new_head > (usize)this->end)
-		return AlcPtr_set(AlcRes_ErrNoMemory);
+		return AlcPtr_setres(AlcRes_ErrNoMemory);
 
 	auto const buffer = (BumpAlc_Buffer*)(ptr - BumpAlc_dataoffset);
 	buffer->size = size;
@@ -94,11 +94,11 @@ AlcPtr BumpAlc_invoke(BumpAlc *this, AlcReq req, Ptr aux, Ptr mem) {
 
 	switch (FIELD_GET_CAST(AlcIntent, req)) {
 		default:
-			return AlcPtr_set(AlcRes_ErrUnsupported);
+			return AlcPtr_setres(AlcRes_ErrUnsupported);
 
 		case AlcIntent_Attr:
 			if (!aux)
-				return AlcPtr_set(AlcRes_ErrInvalidAux);
+				return AlcPtr_setres(AlcRes_ErrInvalidAux);
 			*(AlcAttr*)aux = attr;
 			return AlcPtr_Ok;
 

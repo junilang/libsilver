@@ -17,29 +17,23 @@ ENUM_GENERATE(AlcRes, u16,
 )
 
 constexpr auto AlcRes_max = 4095;
+static_assert(u16_max > AlcRes_max);
 
 typedef UNIQUEPTR(AlcPtr);
 
 constexpr AlcPtr AlcPtr_Ok = nullptr;
 
-AlcPtr AlcPtr_set(AlcRes err) {
+AlcPtr AlcPtr_setres(AlcRes res) {
 	#if Alc_SAFE
-		ASSERT(err <= AlcRes_max);
+		ASSERT(res <= AlcRes_max);
 	#endif
 
-	return (AlcPtr)(-(isize)err);
+	return (AlcPtr)(-(isize)res);
 }
 
-bool AlcPtr_check(AlcPtr result) {
-	isize c = (isize)result;
-	if (c <= -1 && c >= -AlcRes_max)
-		return true;
-
-	return false;
-}
-
-AlcRes AlcPtr_get(AlcPtr result) {
-	isize c = (isize)result;
+[[nodiscard]]
+AlcRes AlcPtr_getres(AlcPtr ptr) {
+	isize c = (isize)ptr;
 	if (c <= -1 && c >= -AlcRes_max) {
 		return (AlcRes)(-c);
 	}
@@ -53,15 +47,16 @@ ASSERT_RES_GENERATE(AlcRes)
 
 [[nodiscard]]
 Ptr AlcPtr_unwrap_(AlcPtr ptr, ConstPtr func_name, ConstPtr header) {
-	AlcRes_assert_(AlcPtr_get(ptr), func_name, header);
+	AlcRes_assert_(AlcPtr_getres(ptr), func_name, header);
 	return (Ptr)ptr;
 }
 
 void AlcPtr_assert_(AlcPtr ptr, ConstPtr func_name, ConstPtr header) {
-	AlcRes_assert_(AlcPtr_get(ptr), func_name, header);
+	AlcRes_assert_(AlcPtr_getres(ptr), func_name, header);
 }
 
-#define AlcPtr_UNWRAP(res) \
-	AlcPtr_unwrap_(res, PANIC_HEADER("AlcPtr_UNWRAP(" #res "):"))
+#define AlcPtr_UNWRAP(ptr) \
+	AlcPtr_unwrap_(ptr, PANIC_HEADER("AlcPtr_UNWRAP(" #ptr "):"))
 
-#define AlcPtr_ASSERT(res) \
+#define AlcPtr_ASSERT(ptr) \
+	AlcPtr_assert_(ptr, PANIC_HEADER("AlcPtr_ASSERT(" #ptr "):"))

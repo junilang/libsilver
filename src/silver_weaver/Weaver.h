@@ -508,7 +508,7 @@ AsyncRes Weaver_submit(Ptr vthis, usize context, const AsyncTask *tasks, usize t
 		auto const ptr = Alc_invoke(this->queue_alc,
 			AlcReq_resize(alloc_size, WeaverQueue_align, false)
 		, &alloc_size, wqueue);
-		auto const res = AlcPtr_get(ptr);
+		auto const res = AlcPtr_getres(ptr);
 		if (res) return (
 			res_origin |
 			FIELD(AsyncRes_Class, AlcRes) |
@@ -669,7 +669,7 @@ AlcRes Weaver_init(
 		AlcPtr ptr = Alc_invoke(queue_alc,
 			AlcReq_new(queue_allocsize, WeaverQueue_align, false)
 		, &alloc_size, nullptr);
-		auto const res = AlcPtr_get(ptr);
+		auto const res = AlcPtr_getres(ptr);
 		if (res) return res;
 
 		usize capacity = alloc_size / sizeof(AsyncTask);
@@ -687,7 +687,7 @@ AlcRes Weaver_init(
 		AlcPtr ptr = Alc_invoke(queue_alc,
 			AlcReq_new(queue_allocsize, WeaverQueue_align, false)
 		, &alloc_size, nullptr);
-		auto const res = AlcPtr_get(ptr);
+		auto const res = AlcPtr_getres(ptr);
 		if (res) return res;
 
 		usize capacity = alloc_size / sizeof(AsyncTask);
@@ -730,12 +730,12 @@ AlcPtr Weaver_create(Alc alc, Alc provider_alc, u32 threads_size, WeaverQueueSiz
 	auto ptr = Alc_invoke(alc,
 		AlcReq_new(Weaver_allocsize(threads_size), _Alignof(Weaver), false)
 	, nullptr, nullptr);
-	if (AlcPtr_check(ptr)) return ptr;
+	if (AlcPtr_getres(ptr)) return ptr;
 
 	auto this = (Weaver*)ptr;
 
 	auto res = Weaver_init(this, alc, provider_alc, threads_size, queue_capacity);
-	if (res) return AlcPtr_set(res);
+	if (res) return AlcPtr_setres(res);
 
 	return (AlcPtr)this;
 }
