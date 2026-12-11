@@ -184,7 +184,7 @@ SinkRes PRINT_ITEM_String(PRINT_State *state, String val) {
 	)(&PRINT_state__, (V)); \
 	if (PRINT_res__) goto PRINT_early_exit__; \
 
-#define PRINT_0(V, ...) PRINT_ITEM((V))__VA_OPT__(PRINT_1(__VA_ARGS__))
+#define PRINT_0(V, ...) PRINT_ITEM(V)__VA_OPT__(PRINT_1(__VA_ARGS__))
 
 #define PRINT_ERROR_TOO_MANY_ITEMS _Pragma("GCC error "\"PRINT: too many items\"")
 

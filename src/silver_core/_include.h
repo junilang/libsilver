@@ -10,6 +10,7 @@
 	#include "atomic.h"
 
 	#include "util.h"
+	#include "xify.h"
 	#include "flag.h"
 	#include "field.h"
 	#include "enum.h"
