@@ -102,7 +102,7 @@ FmtSpec PRINT_consumespec(PRINT_State *state) {
 
 SinkRes PRINT_ITEM_PRINT_Spec(PRINT_State *state, PRINT_Spec val) {
 	state->spec = val.spec;
-	state->info &= FLAG_CLEAR(PRINT_PersistSpec);
+	state->info &= (PRINT_Info)FLAG_CLEAR(PRINT_PersistSpec);
 	return SinkRes_Ok;
 }
 
