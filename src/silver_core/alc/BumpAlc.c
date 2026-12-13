@@ -127,3 +127,9 @@ void BumpAlc_restore(BumpAlc *this, ubyte *head) {
 }
 
 IAlc_GENERATE_KNOWN(BumpAlc, BumpAlc*)
+
+#define BumpAlc_LOCAL(N, size) \
+	constexpr usize N##_buf_size__ = (size); \
+	_Alignas(BumpAlc_minalign) ubyte N##_buf__[N##_buf_size__]; \
+	BumpAlc N##_bumpalc__; BumpAlc_init(&N##_bumpalc__, N##_buf__, size); \
+	Alc const N = BumpAlc_asAlc(&N##_bumpalc__);
