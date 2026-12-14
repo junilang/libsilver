@@ -190,8 +190,11 @@ SinkRes BufferedSink_invoke(BufferedSink *this, SinkReq req, Ptr aux, ConstPtr s
 				return res;
 			}
 
-			memcpy(buffer, (const ubyte*)src + remain, req_size - remain);
+			auto const new_size = req_size - remain;
+			memcpy(buffer, (const ubyte*)src + remain, new_size);
 			if (aux) *(usize*)aux = req_size;
+
+			this->size = new_size;
 
 			return SinkRes_Ok;
 		}
@@ -199,13 +202,13 @@ SinkRes BufferedSink_invoke(BufferedSink *this, SinkReq req, Ptr aux, ConstPtr s
 
 	push = push || remain == req_size;
 
-	memcpy(this->buffer + size, src, req_size);
+	memcpy(buffer + size, src, req_size);
 	if (aux) *(usize*)aux = req_size;
 
 	auto const new_size = size + req_size;
 
-	if (push) {
-		auto const res = Sink_invoke(this->sink,
+	if (push || new_size == capacity) {
+		auto const res = Sink_invoke(sink,
 			FIELD(SinkIntent, Write) | FIELD_SET(SinkSize, new_size) |
 			(req & FLAG(SinkFlag_Flush))
 		, nullptr, buffer);
@@ -215,7 +218,7 @@ SinkRes BufferedSink_invoke(BufferedSink *this, SinkReq req, Ptr aux, ConstPtr s
 		return SinkRes_Ok;
 	}
 
-	this->size = size + req_size;
+	this->size = new_size;
 	return SinkRes_Ok;
 }
 

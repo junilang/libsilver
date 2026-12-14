@@ -40,8 +40,8 @@ FsRes FsFile_open(String path, FsFileMode mode, FsFile *out_file) {
 	return FsRes_Ok;
 }
 
-FsRes FsFile_close(FsFile this) {
-	auto res = linux_close(this.fd);
+FsRes FsFile_close(FsFile *this) {
+	auto res = linux_close(this->fd);
 	if (res < 0) switch (-res) {
 		default:
 			return FsRes_ErrUnknown;
@@ -50,9 +50,9 @@ FsRes FsFile_close(FsFile this) {
 	return FsRes_Ok;
 }
 
-FsRes FsFile_size(FsFile this, usize *out_size) {
+FsRes FsFile_size(const FsFile *this, usize *out_size) {
 	struct statx info;
-	auto res = linux_statx(this.fd, nullptr, AT_EMPTY_PATH, STATX_SIZE, &info);
+	auto res = linux_statx(this->fd, nullptr, AT_EMPTY_PATH, STATX_SIZE, &info);
 	if (res < 0) switch (-res) {
 		default:
 			return FsRes_ErrUnknown;
@@ -67,7 +67,7 @@ struct FsMapping {
 	ConstPtr data;
 };
 
-FsRes FsFile_map(FsFile this, FsMappingMode mode, FsMapping *out_mapping) {
+FsRes FsFile_map(FsFile *this, FsMappingMode mode, FsMapping *out_mapping) {
 	switch (mode) {
 		default:
 			return FsRes_ErrInvalidMappingMode;
@@ -79,7 +79,7 @@ FsRes FsFile_map(FsFile this, FsMappingMode mode, FsMapping *out_mapping) {
 		if (res) return res;
 	}
 
-	auto res = linux_mmap(nullptr, size, PROT_READ, MAP_PRIVATE, this.fd, 0);
+	auto res = linux_mmap(nullptr, size, PROT_READ, MAP_PRIVATE, this->fd, 0);
 	if (linux_mmap_iserror(res)) switch (-res) {
 		default:;
 			return FsRes_ErrUnknown;

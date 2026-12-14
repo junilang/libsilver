@@ -23,7 +23,7 @@
 		state->total++;
 
 		SilverTestContext ctx = {
-			.log = Stdout
+			.log = state->log
 		};
 
 		int code = entry(&ctx);
