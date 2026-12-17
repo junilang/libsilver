@@ -3,7 +3,7 @@
 #endif
 
 ENUM_GENERATE(RcClass, u8,
-	Owner, Weak, Const
+	Owner, Weak, Const, Unique
 )
 
 constexpr auto RcClass_width = ENUM_WIDTH(RcClass);
@@ -25,6 +25,7 @@ typedef struct {
 } Rc;
 
 constexpr Rc ConstRc = { .raw_value = RcClass_Const };
+constexpr Rc UniqueRc = { .raw_value = RcClass_Unique };
 
 Rc Rc_from(RcState *state, RcClass class) {
 	#if Rc_SAFE
@@ -64,6 +65,9 @@ bool Rc_release(Rc this) {
 		case RcClass_Weak:
 			return false;
 
+		case RcClass_Unique:
+			return true;
+
 		case RcClass_Owner:
 			auto const state = Rc_state(this);
 			return (state->count--) == 1;
@@ -77,6 +81,9 @@ Rc Rc_copy(Rc this) {
 	switch (Rc_class(this)) {
 		case RcClass_Const:
 			return this;
+
+		case RcClass_Unique:
+			return Rc_from(Rc_state(this), RcClass_Weak);
 
 		case RcClass_Weak:
 		case RcClass_Owner: {
@@ -96,6 +103,7 @@ Rc Rc_weak(Rc this) {
 		case RcClass_Weak:
 			return this;
 
+		case RcClass_Unique:
 		case RcClass_Owner:
 			return Rc_from(Rc_state(this), RcClass_Weak);
 
@@ -111,6 +119,7 @@ Rc Rc_const(Rc this) {
 
 		case RcClass_Weak:
 		case RcClass_Owner:
+		case RcClass_Unique:
 			return Rc_from(Rc_state(this), RcClass_Const);
 
 		default:
