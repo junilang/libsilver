@@ -44,7 +44,7 @@
 	},
 
 	"profile_lsp": {
-		"flags": [ "-xc-header", "-ferror-limit=0" ],
+		"flags": [ "-xc-header", "-ferror-limit=0", "-fno-spell-checking" ],
 		"macros": {
 			"LSP": "true",
 			"BUILD_DEBUG": "true",

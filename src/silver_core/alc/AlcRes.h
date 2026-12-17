@@ -45,6 +45,11 @@ ASSERT_RES_GENERATE(AlcRes)
 
 #define AlcRes_ASSERT(res) ASSERT_RES(AlcRes, res)
 
+#define AlcRes_FWD(res) ({ \
+	AlcRes const res__ = (res); \
+	if (res__) return res__; \
+})
+
 [[nodiscard]]
 Ptr AlcPtr_unwrap_(AlcPtr ptr, ConstPtr func_name, ConstPtr header) {
 	AlcRes_assert_(AlcPtr_getres(ptr), func_name, header);
@@ -60,3 +65,17 @@ void AlcPtr_assert_(AlcPtr ptr, ConstPtr func_name, ConstPtr header) {
 
 #define AlcPtr_ASSERT(ptr) \
 	AlcPtr_assert_(ptr, PANIC_HEADER("AlcPtr_ASSERT(" #ptr "):"))
+
+#define AlcPtr_FWD(ptr) ({ \
+	AlcPtr const res_ptr__ = (ptr); \
+	auto const res__ = AlcPtr_getres(res_ptr__); \
+	if (res__) return res_ptr__; \
+	(Ptr)res_ptr__; \
+})
+
+#define AlcPtr_FWDRES(ptr) ({ \
+	AlcPtr const res_ptr__ = (ptr); \
+	auto const res__ = AlcPtr_getres(res_ptr__); \
+	if (res__) return res__; \
+	(Ptr)res_ptr__; \
+})

@@ -96,3 +96,4 @@ AlcRes Alc_delete(Alc this, Ptr mem) {
 }
 
 #include "Alc_meta.h"
+#include "Alc_helpers.h"

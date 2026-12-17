@@ -26,7 +26,7 @@ SinkRes Fmt_invoke(Fmt this, FmtSpec spec, Sink sink) {
 }
 
 #define IFmt_GENERATE(N, E) \
-	SinkRes IFmt_##N(Ptr this, FmtSpec spec, IARG(Sink, sink)) { \
+	[[nodiscard]] SinkRes IFmt_##N(Ptr this, FmtSpec spec, IARG(Sink, sink)) { \
 		return N##_fmt((E)(usize)this, spec, IWRAP(Sink, sink)); \
 	} \
 	Fmt N##_asFmt(E this) { \
