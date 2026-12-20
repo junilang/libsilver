@@ -6,6 +6,7 @@ ENUM_GENERATE(FsRes, u8,
 	ErrInvalidMappingMode,
 	ErrPermission,
 	ErrNotFound,
+	ErrConv,
 	ErrUnknown,
 	Aux
 )

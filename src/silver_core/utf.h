@@ -173,15 +173,14 @@ UtfConvRes utf8_conv_utf16le(
 		if (read_res < -1)
 			return (UtfConvRes) { .res = read_res };
 
-		in_it += (usize)read_res;
-		in_size -= (usize)read_res;
-
 		auto const write_res = utf16le_write(code, out_it, out_size);
 		if (write_res == 0)
 			goto quit;
 		if (write_res < -1)
 			return (UtfConvRes) { .res = write_res };
 
+		in_it += (usize)read_res;
+		in_size -= (usize)read_res;
 		out_it += (usize)write_res;
 		out_size -= (usize)write_res;
 	}

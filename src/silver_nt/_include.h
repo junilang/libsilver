@@ -18,9 +18,11 @@
 	#endif
 
 	#include "runtime.h"
+	#include "envinfo.h"
 	#include "FileSink.c"
 	#include "ConsoleSink.c"
 	#include "file.h"
 	#include "panic.h"
+	#include "OsAlc.c"
 
 #endif

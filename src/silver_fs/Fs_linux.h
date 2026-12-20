@@ -10,11 +10,11 @@ FsRes FsFile_open(String path, FsFileMode mode, FsFile *out_file) {
 			return FsRes_ErrInvalidPath;
 	#endif
 
-	if (path.size >= Fs_maxpath)
+	if (path.size > Fs_maxpath)
 		return FsRes_ErrPathOverflow;
 
 	// copy path string and null terminate for syscall compat
-	ubyte path_str[Fs_maxpath];
+	ubyte path_str[Fs_maxpath + 1];
 	memcpy(path_str, path.data, path.size);
 	path_str[path.size] = 0;
 

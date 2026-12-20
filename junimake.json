@@ -25,7 +25,6 @@
 	"flags": [
 		"-std=gnu2y",
 		"-pedantic",
-		"-lgcc",
 		"-fwhole-program",
 		"-Wall",
 		"-Wextra",
@@ -37,7 +36,7 @@
 		"-Wno-gnu-statement-expression"
 	],
 
-	"profile_nt": {
+	"profile_nt_lsp": {
 		"flags": [
 			"--target=x86_64-w64-mingw32"
 		]

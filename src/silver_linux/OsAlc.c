@@ -42,7 +42,7 @@ AlcPtr OsAlc_new(Ptr this, AlcReq req, Ptr aux) {
 	header->map_size = map_size;
 
 	if (aux)
-		*(usize*)aux = map_size;
+		*(usize*)aux = map_size - base_offset;
 
 	return (AlcPtr)data;
 }
