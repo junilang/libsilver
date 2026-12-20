@@ -1,7 +1,4 @@
 int ZZentry(SilverTestContext *ctx) {
-	PRINTA(Stdout, "Hello World!\n");
-	PRINTA(Stdout, S(FIELD(IntFmt_Base, Bin)), 123, "\n");
-
-
+	PRINTA(ctx->log, "Dobrý deň 🇭🇺🤝🇸🇰 Holnapót kivánok\n");
 	return 0;
 }

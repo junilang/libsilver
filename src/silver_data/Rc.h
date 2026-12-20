@@ -41,6 +41,23 @@ Rc Rc_from(RcState *state, RcClass class) {
 	};
 }
 
+Rc Rc_uniquefrom(Ptr data) {
+	return Rc_from(data, RcClass_Unique);
+}
+
+Rc Rc_constfrom(Ptr data) {
+	return Rc_from(data, RcClass_Const);
+}
+
+#define CONSTEXPR_Rc_from_(state, class) \
+	{ .raw_value = (usize)(state) | (usize)(class) }
+
+#define CONSTEXPR_Rc_constfrom(data) \
+	CONSTEXPR_Rc_from(data, RcClass_Const)
+
+#define CONSTEXPR_Rc_uniquefrom(data) \
+	CONSTEXPR_Rc_from(data, RcClass_Unique)
+
 RcState *Rc_state(Rc this) {
 	return (Ptr)(this.raw_value & Rc_ptrmask);
 }
@@ -83,7 +100,7 @@ Rc Rc_copy(Rc this) {
 			return this;
 
 		case RcClass_Unique:
-			return Rc_from(Rc_state(this), RcClass_Weak);
+			return Rc_from(Rc_state(this), RcClass_Const);
 
 		case RcClass_Weak:
 		case RcClass_Owner: {
@@ -104,6 +121,8 @@ Rc Rc_weak(Rc this) {
 			return this;
 
 		case RcClass_Unique:
+			return Rc_from(Rc_state(this), RcClass_Const);
+
 		case RcClass_Owner:
 			return Rc_from(Rc_state(this), RcClass_Weak);
 

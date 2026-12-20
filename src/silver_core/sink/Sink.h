@@ -23,7 +23,14 @@ typedef SinkRes (*ISink)(Ptr this, SinkReq req, Ptr aux, ConstPtr src);
 		ISink_BufferSink_ID,
 		ISink_BufferedSink_ID,
 		ISink_AsyncSink_ID,
-		ISink_OsSink_ID,
+
+		#if __linux__
+			ISink_LinuxFileSink_ID,
+		#elif _WIN32
+			ISink_NtFileSink_ID,
+			ISink_NtConsoleSink_ID,
+		#endif
+
 		ISink_reserved
 	};
 

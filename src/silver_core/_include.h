@@ -28,6 +28,7 @@
 	#include "ptrtag.h"
 	#include "chars.h"
 	#include "intfmt.h"
+	#include "utf.h"
 
 	#include "sink/Sink.h"
 	#include "fmt/Fmt.h"

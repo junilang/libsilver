@@ -33,5 +33,5 @@
 	#include "runtime.h"
 
 	#include "OsAlc.c"
-	#include "OsSink.c"
+	#include "FileSink.c"
 #endif

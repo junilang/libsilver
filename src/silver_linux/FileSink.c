@@ -1,4 +1,4 @@
-SinkRes OsSink_invoke(linux_fd fd, SinkReq req, Ptr aux, ConstPtr src) {
+SinkRes LinuxFileSink_invoke(linux_fd fd, SinkReq req, Ptr aux, ConstPtr src) {
 	constexpr SinkAttr attr = FLAGS(SinkAttr,
 		IntentWrite, IntentFlush, Concurrent
 	);
@@ -37,7 +37,7 @@ SinkRes OsSink_invoke(linux_fd fd, SinkReq req, Ptr aux, ConstPtr src) {
 	return SinkRes_Ok;
 }
 
-ISink_GENERATE_KNOWN(OsSink, linux_fd)
+ISink_GENERATE_KNOWN(LinuxFileSink, linux_fd)
 
 #if OutStream_PTRTAG
 	#define XCONST constexpr
@@ -45,8 +45,8 @@ ISink_GENERATE_KNOWN(OsSink, linux_fd)
 	#define XCONST const
 #endif
 
-XCONST Sink Stdout = CONSTEXPR_Sink_upcast(OsSink, linux_stdout);
-XCONST Sink Stderr = CONSTEXPR_Sink_upcast(OsSink, linux_stderr);
+XCONST Sink Stdout = CONSTEXPR_Sink_upcast(LinuxFileSink, linux_stdout);
+XCONST Sink Stderr = CONSTEXPR_Sink_upcast(LinuxFileSink, linux_stderr);
 
 #undef XCONST
 

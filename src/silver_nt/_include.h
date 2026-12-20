@@ -18,9 +18,9 @@
 	#endif
 
 	#include "runtime.h"
-	#include "panic.h"
+	#include "FileSink.c"
+	#include "ConsoleSink.c"
 	#include "file.h"
-
-	#include "OsFileOutStream.c"
+	#include "panic.h"
 
 #endif
