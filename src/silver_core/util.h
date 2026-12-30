@@ -15,3 +15,11 @@
 	#define LIKELY
 	#define UNLIKELY
 #endif
+
+#define RETURN_DEFAULT(res) return (res)
+
+#ifndef RETURN
+	#define RETURN RETURN_DEFAULT
+#endif
+
+constexpr auto res_origin = 0;

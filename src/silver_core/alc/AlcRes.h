@@ -47,12 +47,12 @@ ASSERT_RES_GENERATE(AlcRes)
 
 #define AlcRes_FWD(res) ({ \
 	AlcRes const res__ = (res); \
-	if (res__) return res__; \
+	if (res__) RETURN(res__); \
 })
 
 #define AlcRes_FWDPTR(res) ({ \
 	AlcRes const res__ = (res); \
-	if (res__) return AlcPtr_setres(res__); \
+	if (res__) RETURN(AlcPtr_setres(res__)); \
 })
 
 [[nodiscard]]
@@ -74,13 +74,13 @@ void AlcPtr_assert_(AlcPtr ptr, ConstPtr func_name, ConstPtr header) {
 #define AlcPtr_FWD(ptr) ({ \
 	AlcPtr const res_ptr__ = (ptr); \
 	auto const res__ = AlcPtr_getres(res_ptr__); \
-	if (res__) return res_ptr__; \
+	if (res__) RETURN(res_ptr__); \
 	(Ptr)res_ptr__; \
 })
 
 #define AlcPtr_FWDRES(ptr) ({ \
 	AlcPtr const res_ptr__ = (ptr); \
 	auto const res__ = AlcPtr_getres(res_ptr__); \
-	if (res__) return res__; \
+	if (res__) RETURN(res__); \
 	(Ptr)res_ptr__; \
 })

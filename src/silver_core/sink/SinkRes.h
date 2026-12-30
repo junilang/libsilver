@@ -22,5 +22,5 @@ ASSERT_RES_GENERATE(SinkRes)
 
 #define SinkRes_FWD(res) ({ \
 	SinkRes const res__ = (res); \
-	if (res__) return res__; \
+	if (res__) RETURN(res__); \
 })
