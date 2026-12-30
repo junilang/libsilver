@@ -50,6 +50,11 @@ ASSERT_RES_GENERATE(AlcRes)
 	if (res__) return res__; \
 })
 
+#define AlcRes_FWDPTR(res) ({ \
+	AlcRes const res__ = (res); \
+	if (res__) return AlcPtr_setres(res__); \
+})
+
 [[nodiscard]]
 Ptr AlcPtr_unwrap_(AlcPtr ptr, ConstPtr func_name, ConstPtr header) {
 	AlcRes_assert_(AlcPtr_getres(ptr), func_name, header);

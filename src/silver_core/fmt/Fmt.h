@@ -32,3 +32,10 @@ SinkRes Fmt_invoke(Fmt this, FmtSpec spec, Sink sink) {
 	Fmt N##_asFmt(E this) { \
 		return (Fmt){.this=(Ptr)(usize)this,.iface=&IFmt_##N}; \
 	}
+
+[[nodiscard]]
+SinkRes NullFmt_invoke(Ptr this, FmtSpec spec, Sink sink) {
+	return SinkRes_Ok;
+}
+
+Fmt const NullFmt = { .this = nullptr, .iface = &NullFmt_invoke };
