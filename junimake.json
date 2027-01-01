@@ -2,7 +2,7 @@
 	"project_name": "libsilver",
 	"out_dir": "out",
 	"out_binary": "silver",
-	"main_file": "src/main.c",
+	"sources": [ "src/main.c" ],
 	"tests_dir": "tests",
 	"tests_suffix": ".c",
 	"tests_sub": "ZZ",
@@ -24,7 +24,6 @@
 
 	"flags": [
 		"-std=gnu2y",
-		"-pedantic",
 		"-fwhole-program",
 		"-Wall",
 		"-Wextra",
